@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: visitors
+    description: Visitor tracking operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,38 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /visitors/count:
+    get:
+      operationId: getVisitorCount
+      tags: [visitors]
+      summary: Get total visitor count
+      description: Returns the total number of portfolio visitors
+      responses:
+        "200":
+          description: Visitor count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VisitorCount"
+  /visitors/track:
+    post:
+      operationId: trackVisit
+      tags: [visitors]
+      summary: Track a new visit
+      description: Increments the visitor counter for the portfolio
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VisitInput"
+      responses:
+        "200":
+          description: Visit tracked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VisitorCount"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +67,21 @@ components:
           type: string
       required:
         - status
-
+    VisitorCount:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of visits
+        today:
+          type: integer
+          description: Number of visits today
+      required:
+        - total
+        - today
+    VisitInput:
+      type: object
+      properties:
+        referrer:
+          type: ["string", "null"]
+          description: Optional referrer URL

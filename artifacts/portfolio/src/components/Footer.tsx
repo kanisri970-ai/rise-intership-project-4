@@ -1,5 +1,6 @@
 import { SiGithub, SiInstagram } from "react-icons/si";
 import { Linkedin } from "lucide-react";
+import { VisitorCounter } from "./VisitorCounter";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -38,6 +39,8 @@ export function Footer() {
         <p className="text-gray-500 dark:text-gray-500 text-xs text-center">
           © {currentYear} Kani Sri. All rights reserved.
         </p>
+
+        <VisitorCounter />
 
       </div>
     </footer>
