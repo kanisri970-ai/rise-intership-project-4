@@ -6,3 +6,9 @@ id = "3dc8JGjPyoHtSyBjR2R32"
 uri = "file://portfolio-kanisri.tar.gz"
 type = "unspecified"
 title = "Kani Sri Portfolio - Source Files"
+
+[[outputs]]
+id = "QnqQdXkf_SL8akdMd_P24"
+uri = "file://portfolio-kanisri.zip"
+type = "unspecified"
+title = "Kani Sri Portfolio - Windows ZIP"
